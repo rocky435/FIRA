@@ -27,7 +27,15 @@ export const ANDROID_SHA256_FINGERPRINTS = [
 export const IOS_APP_ID = '93L6J7LQUN.com.app.firaapp';
 
 /** Website paths the iOS app claims. Android's are set by the app's intent filters. */
-export const APP_LINK_PATHS = ['/events/*', '/venues/*', '/dashboard/bookings/*'];
+export const APP_LINK_PATHS = [
+  '/events/*',
+  '/venues/*',
+  '/dashboard/bookings/*',
+  '/dashboard',
+  '/dashboard/tickets',
+  '/venue-portal/bookings',
+  '/venue-portal/bookings/*',
+];
 
 export const assetLinks = [
   {

@@ -19,7 +19,18 @@ describe('app-link verification files', () => {
     expect(res.headers.get('content-type')).toBe('application/json');
     const { applinks } = await res.json();
     expect(applinks.details[0].appID).toBe('93L6J7LQUN.com.app.firaapp');
-    expect(applinks.details[0].paths).toEqual(['/events/*', '/venues/*', '/dashboard/bookings/*']);
+    const paths = [
+      '/events/*',
+      '/venues/*',
+      '/dashboard/bookings/*',
+      '/dashboard',
+      '/dashboard/tickets',
+      '/venue-portal/bookings',
+      '/venue-portal/bookings/*',
+    ];
+    expect(applinks.details[0].appIDs).toEqual(['93L6J7LQUN.com.app.firaapp']);
+    expect(applinks.details[0].paths).toEqual(paths);
+    expect(applinks.details[0].components).toEqual(paths.map(p => ({ '/': p })));
   });
 
 });
