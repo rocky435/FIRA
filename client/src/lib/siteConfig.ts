@@ -6,7 +6,7 @@
  *
  * Set these in the deployment environment (no trailing slash on the URL):
  *   NEXT_PUBLIC_SITE_URL=https://letsfira.com
- *   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=...
+ *   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=... / NEXT_PUBLIC_BING_SITE_VERIFICATION=...
  *   NEXT_PUBLIC_INSTAGRAM_URL / _X_URL / _LINKEDIN_URL / _FACEBOOK_URL / _YOUTUBE_URL
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://letsfira.com').replace(/\/$/, '');

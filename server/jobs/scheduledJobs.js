@@ -10,6 +10,7 @@ const User = require('../models/User');
 const Booking = require('../models/Booking');
 const Venue = require('../models/Venue');
 const emailService = require('../services/emailService');
+const indexNowService = require('../services/indexNowService');
 const notificationService = require('../services/notificationService');
 const { REMINDER_WINDOW_HOURS, BALANCE_DUE_HOURS_BEFORE } = require('../utils/paymentSchedule');
 const { releaseBookingDays, dayKey, localDayKey } = require('../utils/venueAvailability');
@@ -602,11 +603,17 @@ function initScheduledJobs() {
         enforceBalanceDeadlines();
     });
 
+    // Hourly at :20: tell Bing/IndexNow engines about public pages that changed.
+    cron.schedule('20 * * * *', () => {
+        indexNowService.submitRecentChanges();
+    });
+
     console.log('✅ Scheduled jobs initialized:');
     console.log('   - Event reminders: Every 10 minutes');
     console.log('   - Event lifecycle (ongoing/completed): Every 10 minutes + on boot');
     console.log('   - Balance reminders, final notices, day-before reminders: Daily at 09:00');
     console.log('   - Balance deadlines, expired requests, unpaid bookings: Hourly at :05');
+    console.log('   - IndexNow submission of changed public pages: Hourly at :20');
 }
 
 module.exports = {

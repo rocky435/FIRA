@@ -92,11 +92,17 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     statusBarStyle: 'black-translucent',
   },
-  // Ownership proof for Search Console. Set the token in the environment, or
-  // verify the property via a DNS TXT record instead.
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  // Ownership proof for Google Search Console and Bing Webmaster Tools (Bing
+  // also feeds DuckDuckGo, Yahoo, Ecosia and ChatGPT search). Set the tokens in
+  // the Amplify environment, or verify via DNS TXT records instead. Unset ones
+  // are simply not emitted.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   other: {
     // Helps disambiguate the brand for engines that read these hints.
     'application-name': SITE_NAME,
