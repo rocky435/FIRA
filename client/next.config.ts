@@ -62,6 +62,22 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      /**
+       * Bare domain -> www, permanently (308, which search engines treat like
+       * 301). www.letsfira.com is the canonical host. Amplify's own apex
+       * redirect answered with a temporary 302, which tells search engines
+       * the bare domain might come back - they keep it and split ranking
+       * signals between the two. Path and query string are kept.
+       *
+       * /.well-known/ is left alone: Apple and Google fetch the app-link
+       * files there and do not follow redirects.
+       */
+      {
+        source: '/:path((?!\\.well-known/).*)',
+        has: [{ type: 'host', value: 'letsfira.com' }],
+        destination: 'https://www.letsfira.com/:path',
+        permanent: true,
+      },
       { source: '/dashboard/venues', destination: '/venue-portal/venues', permanent: false },
       { source: '/dashboard/requests', destination: '/venue-portal/events', permanent: false },
       /**
