@@ -8,6 +8,8 @@ const commissionService = require('../services/commissionService');
 const identityService = require('../services/identityService');
 const adminAuth = require('../middleware/adminAuth');
 const roleGuard = require('../middleware/roleGuard');
+const masterOnly = require('../middleware/masterOnly');
+const adminAccessService = require('../services/adminAccessService');
 const validate = require('../middleware/validate');
 const { invalidateCache } = require('../middleware/httpCache');
 const User = require('../models/User');
@@ -24,7 +26,7 @@ router.use(adminAuth);
 // checks (roleGuard) never rely on this.
 router.get('/me', (req, res) => {
     const u = req.user;
-    res.json({ _id: u._id, name: u.name, email: u.email, adminRole: u.adminRole || null });
+    res.json({ _id: u._id, name: u.name, email: u.email, adminRole: u.adminRole || null, isMasterAdmin: Boolean(u.isMasterAdmin) });
 });
 
 // ================== ALERTS ON ADMINS' DEVICES ==================
@@ -196,7 +198,18 @@ router.put('/users/:id/identity/:kind/review', roleGuard(['super_admin', 'admin'
     }
 });
 
-router.put('/users/:id/block', async (req, res) => {
+// Admin accounts are the master's to manage (adminAccessService), and the
+// master account is nobody's: checked before block, unblock and delete.
+async function guardUserTarget(req, res, next) {
+    try {
+        await adminAccessService.assertMayActOnUser(req.params.id, req.user);
+        next();
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
+    }
+}
+
+router.put('/users/:id/block', guardUserTarget, async (req, res) => {
     try {
         const user = await adminService.blockUser(req.params.id, req.user._id);
         res.json(user);
@@ -205,7 +218,7 @@ router.put('/users/:id/block', async (req, res) => {
     }
 });
 
-router.put('/users/:id/unblock', async (req, res) => {
+router.put('/users/:id/unblock', guardUserTarget, async (req, res) => {
     try {
         const user = await adminService.unblockUser(req.params.id, req.user._id);
         res.json(user);
@@ -216,7 +229,7 @@ router.put('/users/:id/unblock', async (req, res) => {
 
 // Destructive: irreversible cascade delete of the account and everything it
 // owns. Moderators are excluded (roleGuard) - block/unblock is their ceiling.
-router.delete('/users/:id', roleGuard(['super_admin', 'admin']), async (req, res) => {
+router.delete('/users/:id', roleGuard(['super_admin', 'admin']), guardUserTarget, async (req, res) => {
     try {
         const result = await adminService.deleteUser(req.params.id, req.user._id);
         res.json(result);
@@ -446,23 +459,52 @@ router.get('/audit-trail', roleGuard(['super_admin', 'admin']), async (req, res)
 
 // ================== ADMIN ROLE ASSIGNMENT ==================
 
-router.patch('/users/:id/role', roleGuard(['super_admin']), async (req, res) => {
+// The master account (User.isMasterAdmin) alone sees and changes the other
+// admin accounts. Levels used to be changeable by any super_admin - and by any
+// admin with no level set, which roleGuard treats as super_admin - so the
+// people being managed could also change their own level, or the master's.
+
+router.get('/admins', masterOnly, async (req, res) => {
     try {
-        const { adminRole } = req.body;
-        if (!['super_admin', 'admin', 'moderator'].includes(adminRole)) {
-            return res.status(400).json({ error: 'Invalid role. Must be one of: super_admin, admin, moderator' });
-        }
-        const user = await User.findByIdAndUpdate(
-            req.params.id,
-            { $set: { adminRole } },
-            { new: true }
-        ).select('-password');
-        if (!user) {
-            return res.status(404).json({ error: 'User not found' });
-        }
-        res.json(user);
+        res.json({ admins: await adminAccessService.listAdmins() });
     } catch (error) {
         res.status(500).json({ error: error.message });
+    }
+});
+
+router.patch('/admins/:id/level', masterOnly, async (req, res) => {
+    try {
+        res.json(await adminAccessService.setLevel(req.params.id, req.body && req.body.adminRole, req.user));
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
+    }
+});
+
+router.patch('/admins/:id/active', masterOnly, async (req, res) => {
+    try {
+        const active = req.body && req.body.active;
+        if (typeof active !== 'boolean') return res.status(400).json({ error: '`active` must be true or false' });
+        res.json(await adminAccessService.setActive(req.params.id, active, req.user));
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
+    }
+});
+
+router.post('/admins/:id/password', masterOnly, async (req, res) => {
+    try {
+        res.json(await adminAccessService.resetPassword(req.params.id, req.body && req.body.password, req.user));
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
+    }
+});
+
+// Older route for the same change, kept for any caller still using it; now
+// master-only like the routes above.
+router.patch('/users/:id/role', masterOnly, async (req, res) => {
+    try {
+        res.json(await adminAccessService.setLevel(req.params.id, req.body && req.body.adminRole, req.user));
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
     }
 });
 

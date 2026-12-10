@@ -51,3 +51,25 @@ export function storeAdminRole(adminRole) {
         // Storage blocked: the menu falls back to the full one; the server still decides.
     }
 }
+
+// Whether the signed-in account is the master (the owner's own login, which
+// alone sees the Admin access page). Kept and refreshed the same way as the
+// level above; the server refuses every master action to anyone else.
+export const MASTER_EVENT = 'fira-admin-master';
+
+export function getIsMaster() {
+    const session = storedSession();
+    return Boolean(session && session.isMasterAdmin);
+}
+
+/** @param {boolean} isMaster */
+export function storeIsMaster(isMaster) {
+    try {
+        const session = storedSession() || {};
+        if (Boolean(session.isMasterAdmin) === Boolean(isMaster)) return;
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ ...session, isMasterAdmin: Boolean(isMaster) }));
+        window.dispatchEvent(new CustomEvent(MASTER_EVENT, { detail: Boolean(isMaster) }));
+    } catch {
+        // Storage blocked: the page link stays hidden; the server still decides.
+    }
+}

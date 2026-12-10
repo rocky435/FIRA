@@ -1,0 +1,14 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - button "Open navigation" [ref=e6]
+    - paragraph [ref=e9]:
+      - generic [ref=e11]: Overview
+      - generic [aria-hidden] [ref=e12]: /
+      - generic [ref=e13]: Dashboard
+    - button "Search" [ref=e14]
+    - button "Install FIRA Admin as an app" [ref=e18]
+    - button "Turn on alerts" [ref=e22]
+    - button "O" [ref=e27]
+  - main [ref=e29]:
+    - status "Loading" [ref=e31]:
+      - generic [ref=e41]: Loading…

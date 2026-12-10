@@ -121,6 +121,39 @@ const adminApi = {
         return handle(res, 'Failed to load your account');
     },
 
+    // ================== ADMIN ACCESS (master account only) ==================
+    async getAdmins() {
+        const res = await fetch(`${API_BASE}/admins`, { headers: authHeaders() });
+        return handle(res, 'Failed to load admin accounts');
+    },
+
+    async setAdminLevel(userId, adminRole) {
+        const res = await fetch(`${API_BASE}/admins/${userId}/level`, {
+            method: 'PATCH',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ adminRole }),
+        });
+        return handle(res, 'Failed to change the level');
+    },
+
+    async setAdminActive(userId, active) {
+        const res = await fetch(`${API_BASE}/admins/${userId}/active`, {
+            method: 'PATCH',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ active }),
+        });
+        return handle(res, active ? 'Failed to reactivate' : 'Failed to deactivate');
+    },
+
+    async resetAdminPassword(userId, password) {
+        const res = await fetch(`${API_BASE}/admins/${userId}/password`, {
+            method: 'POST',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ password }),
+        });
+        return handle(res, 'Failed to reset the password');
+    },
+
     // ================== DASHBOARD ==================
     async getStats() {
         const res = await fetch(`${API_BASE}/stats`, { headers: authHeaders() });

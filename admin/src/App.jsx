@@ -28,6 +28,7 @@ const Venues = lazyWithRetry(() => import('./pages/Venues'));
 const VenueDetail = lazyWithRetry(() => import('./pages/VenueDetail'));
 const VenueOwners = lazyWithRetry(() => import('./pages/VenueOwners'));
 const EventOrganisers = lazyWithRetry(() => import('./pages/EventOrganisers'));
+const AdminAccess = lazyWithRetry(() => import('./pages/AdminAccess'));
 const Events = lazyWithRetry(() => import('./pages/Events'));
 const EventDetail = lazyWithRetry(() => import('./pages/EventDetail'));
 const Brands = lazyWithRetry(() => import('./pages/Brands'));
@@ -155,6 +156,7 @@ function App() {
                 <Route path="/payouts/organisers" element={<ErrorBoundary fallbackMessage="Failed to load Payouts."><Payouts key="event" fixedKind="event" /></ErrorBoundary>} />
                 <Route path="/payouts/venue-owners" element={<ErrorBoundary fallbackMessage="Failed to load Payouts."><Payouts key="venue" fixedKind="venue" /></ErrorBoundary>} />
                 <Route path="/organisers" element={<ErrorBoundary fallbackMessage="Failed to load Event Organisers."><EventOrganisers /></ErrorBoundary>} />
+                <Route path="/admin-access" element={<ErrorBoundary fallbackMessage="Failed to load Admin access."><AdminAccess /></ErrorBoundary>} />
                 <Route path="*" element={<Navigate to="/" />} />
               </Routes>
             </Suspense>

@@ -60,6 +60,25 @@ const userSchema = new mongoose.Schema({
     default: null
   },
   /**
+   * The master account: the owner's own login, above every other admin. It
+   * carries adminRole 'super_admin' so every existing permission check treats it
+   * as the top level; this flag adds what only the owner may do - see and change
+   * the other admin accounts' levels, deactivate them, reset their passwords.
+   * Set only by server/scripts/makeMasterAdmin.js; no API route writes it, and
+   * no admin can block, delete, or change the level of a master account.
+   */
+  isMasterAdmin: {
+    type: Boolean,
+    default: false
+  },
+  // When this account last signed in (authService.login). Shown to the master
+  // on the admin access page; null for accounts that have not signed in since
+  // it was added.
+  lastLoginAt: {
+    type: Date,
+    default: null
+  },
+  /**
    * FIRA's commission on this person's events and venues, as a percentage of
    * the owner's share, taken out of what FIRA pays them. Set by an admin; null
    * means none has been set (0%). New listings copy it when they are created

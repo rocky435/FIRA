@@ -1,0 +1,271 @@
+- generic [ref=f3e35]:
+  - banner [ref=f3e36]:
+    - button "Open navigation" [ref=f3e37]
+    - paragraph [ref=f3e40]:
+      - generic [ref=f3e42]: Overview
+      - generic [aria-hidden] [ref=f3e43]: /
+      - generic [ref=f3e44]: Dashboard
+    - generic [ref=f3e47]:
+      - combobox "Search people, events, venues and creators" [ref=f3e48]
+      - generic: /
+    - button "Install app" [ref=f3e49]
+    - button "Turn on alerts" [ref=f3e53]
+    - button "O Owner Master" [ref=f3e58]:
+      - generic [ref=f3e59]: O
+      - generic [ref=f3e60]:
+        - generic [ref=f3e61]: Owner
+        - generic [ref=f3e62]: Master
+  - main [ref=f3e65]:
+    - generic [ref=f3e67]:
+      - generic [ref=f3e70]:
+        - heading "Dashboard" [level=1] [ref=f3e71]
+        - paragraph [ref=f3e72]:
+          - generic [ref=f3e73]: What needs your attention, and how the platform is doing.
+      - generic [ref=f3e74]:
+        - generic [ref=f3e75]:
+          - generic [ref=f3e76]:
+            - generic [ref=f3e77]: Collected this month
+            - generic [ref=f3e83]:
+              - generic [ref=f3e84]: ₹0
+              - generic "Compared with last month" [ref=f3e85]:
+                - text: 0%
+                - generic [ref=f3e86]: no change on last month
+            - generic [ref=f3e87]: ₹0 all time
+          - generic [ref=f3e88]:
+            - generic [ref=f3e89]: Tickets sold this month
+            - generic [ref=f3e94]:
+              - generic [ref=f3e95]: "0"
+              - generic "Compared with last month" [ref=f3e96]:
+                - text: 0%
+                - generic [ref=f3e97]: no change on last month
+            - generic [ref=f3e98]: 0 all time
+          - link "New users this month 4 4 in total" [ref=f3e99] [cursor=pointer]:
+            - /url: /users
+            - generic [ref=f3e100]: New users this month
+            - generic [ref=f3e110]: "4"
+            - generic [ref=f3e112]: 4 in total
+          - link "Waiting for review 0 0 venues · 0 events · 0 creators" [ref=f3e113] [cursor=pointer]:
+            - /url: /brands?status=pending
+            - generic [ref=f3e114]: Waiting for review
+            - generic [ref=f3e123]: "0"
+            - generic [ref=f3e125]: 0 venues · 0 events · 0 creators
+        - generic [ref=f3e126]:
+          - generic [ref=f3e127]:
+            - generic [ref=f3e129]:
+              - heading "Needs attention" [level=2] [ref=f3e130]
+              - paragraph [ref=f3e131]: Nothing needs your action
+            - generic [ref=f3e132]: All caught up. New approvals, ID checks and refunds will show up here.
+          - generic [ref=f3e137]:
+            - generic [ref=f3e139]:
+              - heading "Platform revenue" [level=2] [ref=f3e140]
+              - paragraph [ref=f3e141]: Ticket sales and paid venue bookings
+            - generic [ref=f3e142]:
+              - paragraph [ref=f3e143]: Collected from guests
+              - generic [ref=f3e144]: ₹0.00
+              - generic [ref=f3e145]:
+                - generic [ref=f3e146]:
+                  - term [ref=f3e147]:
+                    - text: Tickets
+                    - generic [ref=f3e148]: · 0 sold
+                  - definition [ref=f3e149]: ₹0.00
+                - generic [ref=f3e150]:
+                  - term [ref=f3e151]: Venue bookings · received so far
+                  - definition [ref=f3e152]: ₹0.00
+                - generic [ref=f3e153]:
+                  - term [ref=f3e154]:
+                    - text: Razorpay fee
+                    - generic [ref=f3e155]: · 2.36%, estimated
+                  - definition [ref=f3e156]: −₹0.00
+                - generic [ref=f3e157]:
+                  - term [ref=f3e158]: After Razorpay
+                  - definition [ref=f3e159]: ₹0.00
+        - generic [ref=f3e160]:
+          - generic [ref=f3e161]:
+            - generic [ref=f3e163]:
+              - heading "Events & tickets" [level=2] [ref=f3e164]
+              - paragraph [ref=f3e165]: Events held and tickets sold, per month
+            - generic [ref=f3e167]:
+              - generic [ref=f3e168]:
+                - generic [ref=f3e169]:
+                  - heading "Events held" [level=3] [ref=f3e170]
+                  - paragraph [ref=f3e171]: 0 this month
+                - figure "Events held per month" [ref=f3e172]:
+                  - generic [ref=f3e173]:
+                    - generic [aria-hidden] [ref=f3e174]:
+                      - generic [ref=f3e175]: "4"
+                      - generic [ref=f3e176]: "2"
+                      - generic [ref=f3e177]: "0"
+                    - generic [ref=f3e178]:
+                      - list [ref=f3e179]:
+                        - listitem [ref=f3e180]:
+                          - 'button "Jul: 0"'
+                        - listitem [ref=f3e181]:
+                          - 'button "Aug: 0"'
+                        - listitem [ref=f3e182]:
+                          - 'button "Sept: 0"'
+                        - listitem [ref=f3e183]:
+                          - 'button "Oct: 0"'
+                        - listitem [ref=f3e184]:
+                          - 'button "Nov: 0"'
+                        - listitem [ref=f3e185]:
+                          - 'button "Dec: 0"'
+                      - list [aria-hidden] [ref=f3e186]:
+                        - listitem [ref=f3e187]: Jul
+                        - listitem [ref=f3e188]: Aug
+                        - listitem [ref=f3e189]: Sept
+                        - listitem [ref=f3e190]: Oct
+                        - listitem [ref=f3e191]: Nov
+                        - listitem [ref=f3e192]: Dec
+              - generic [ref=f3e193]:
+                - generic [ref=f3e194]:
+                  - heading "Tickets sold" [level=3] [ref=f3e195]
+                  - paragraph [ref=f3e196]: 0 this month
+                - figure "Tickets sold per month" [ref=f3e197]:
+                  - generic [ref=f3e198]:
+                    - generic [aria-hidden] [ref=f3e199]:
+                      - generic [ref=f3e200]: "4"
+                      - generic [ref=f3e201]: "2"
+                      - generic [ref=f3e202]: "0"
+                    - generic [ref=f3e203]:
+                      - list [ref=f3e204]:
+                        - listitem [ref=f3e205]:
+                          - 'button "Jul: 0"'
+                        - listitem [ref=f3e206]:
+                          - 'button "Aug: 0"'
+                        - listitem [ref=f3e207]:
+                          - 'button "Sept: 0"'
+                        - listitem [ref=f3e208]:
+                          - 'button "Oct: 0"'
+                        - listitem [ref=f3e209]:
+                          - 'button "Nov: 0"'
+                        - listitem [ref=f3e210]:
+                          - 'button "Dec: 0"'
+                      - list [aria-hidden] [ref=f3e211]:
+                        - listitem [ref=f3e212]: Jul
+                        - listitem [ref=f3e213]: Aug
+                        - listitem [ref=f3e214]: Sept
+                        - listitem [ref=f3e215]: Oct
+                        - listitem [ref=f3e216]: Nov
+                        - listitem [ref=f3e217]: Dec
+          - generic [ref=f3e218]:
+            - generic [ref=f3e220]:
+              - heading "Venue bookings" [level=2] [ref=f3e221]
+              - paragraph [ref=f3e222]: Bookings used and venues booked, per month
+            - generic [ref=f3e224]:
+              - generic [ref=f3e225]:
+                - generic [ref=f3e226]:
+                  - heading "Bookings" [level=3] [ref=f3e227]
+                  - paragraph [ref=f3e228]: 0 this month
+                - figure "Venue bookings per month" [ref=f3e229]:
+                  - generic [ref=f3e230]:
+                    - generic [aria-hidden] [ref=f3e231]:
+                      - generic [ref=f3e232]: "4"
+                      - generic [ref=f3e233]: "2"
+                      - generic [ref=f3e234]: "0"
+                    - generic [ref=f3e235]:
+                      - list [ref=f3e236]:
+                        - listitem [ref=f3e237]:
+                          - 'button "Jul: 0"'
+                        - listitem [ref=f3e238]:
+                          - 'button "Aug: 0"'
+                        - listitem [ref=f3e239]:
+                          - 'button "Sept: 0"'
+                        - listitem [ref=f3e240]:
+                          - 'button "Oct: 0"'
+                        - listitem [ref=f3e241]:
+                          - 'button "Nov: 0"'
+                        - listitem [ref=f3e242]:
+                          - 'button "Dec: 0"'
+                      - list [aria-hidden] [ref=f3e243]:
+                        - listitem [ref=f3e244]: Jul
+                        - listitem [ref=f3e245]: Aug
+                        - listitem [ref=f3e246]: Sept
+                        - listitem [ref=f3e247]: Oct
+                        - listitem [ref=f3e248]: Nov
+                        - listitem [ref=f3e249]: Dec
+              - generic [ref=f3e250]:
+                - generic [ref=f3e251]:
+                  - heading "Venues booked" [level=3] [ref=f3e252]
+                  - paragraph [ref=f3e253]: 0 this month
+                - figure "Different venues booked per month" [ref=f3e254]:
+                  - generic [ref=f3e255]:
+                    - generic [aria-hidden] [ref=f3e256]:
+                      - generic [ref=f3e257]: "4"
+                      - generic [ref=f3e258]: "2"
+                      - generic [ref=f3e259]: "0"
+                    - generic [ref=f3e260]:
+                      - list [ref=f3e261]:
+                        - listitem [ref=f3e262]:
+                          - 'button "Jul: 0"'
+                        - listitem [ref=f3e263]:
+                          - 'button "Aug: 0"'
+                        - listitem [ref=f3e264]:
+                          - 'button "Sept: 0"'
+                        - listitem [ref=f3e265]:
+                          - 'button "Oct: 0"'
+                        - listitem [ref=f3e266]:
+                          - 'button "Nov: 0"'
+                        - listitem [ref=f3e267]:
+                          - 'button "Dec: 0"'
+                      - list [aria-hidden] [ref=f3e268]:
+                        - listitem [ref=f3e269]: Jul
+                        - listitem [ref=f3e270]: Aug
+                        - listitem [ref=f3e271]: Sept
+                        - listitem [ref=f3e272]: Oct
+                        - listitem [ref=f3e273]: Nov
+                        - listitem [ref=f3e274]: Dec
+          - generic [ref=f3e275]:
+            - generic [ref=f3e277]:
+              - heading "Money collected" [level=2] [ref=f3e278]
+              - paragraph [ref=f3e279]: Ticket sales and venue bookings paid, per month
+            - figure "Money collected per month" [ref=f3e281]:
+              - generic [ref=f3e282]:
+                - generic [aria-hidden] [ref=f3e283]:
+                  - generic [ref=f3e284]: ₹4
+                  - generic [ref=f3e285]: ₹3
+                  - generic [ref=f3e286]: ₹2
+                  - generic [ref=f3e287]: ₹1
+                  - generic [ref=f3e288]: ₹0
+                - generic [ref=f3e289]:
+                  - list [ref=f3e290]:
+                    - listitem [ref=f3e291]:
+                      - 'button "Jul: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                    - listitem [ref=f3e292]:
+                      - 'button "Aug: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                    - listitem [ref=f3e293]:
+                      - 'button "Sept: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                    - listitem [ref=f3e294]:
+                      - 'button "Oct: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                    - listitem [ref=f3e295]:
+                      - 'button "Nov: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                    - listitem [ref=f3e296]:
+                      - 'button "Dec: ₹0, Tickets ₹0 · Venues ₹0 · After Razorpay ₹0"'
+                  - list [aria-hidden] [ref=f3e297]:
+                    - listitem [ref=f3e298]: Jul
+                    - listitem [ref=f3e299]: Aug
+                    - listitem [ref=f3e300]: Sept
+                    - listitem [ref=f3e301]: Oct
+                    - listitem [ref=f3e302]: Nov
+                    - listitem [ref=f3e303]: Dec
+        - generic [ref=f3e304]:
+          - heading "Platform totals" [level=2] [ref=f3e307]
+          - list [ref=f3e309]:
+            - listitem [ref=f3e310]:
+              - link "Venues 0" [ref=f3e311] [cursor=pointer]:
+                - /url: /venues
+                - generic [ref=f3e312]: Venues
+                - generic [ref=f3e315]: "0"
+            - listitem [ref=f3e316]:
+              - link "Events 0" [ref=f3e317] [cursor=pointer]:
+                - /url: /events
+                - generic [ref=f3e318]: Events
+                - generic [ref=f3e321]: "0"
+            - listitem [ref=f3e322]:
+              - link "Brands 0" [ref=f3e323] [cursor=pointer]:
+                - /url: /brands
+                - generic [ref=f3e324]: Brands
+                - generic [ref=f3e327]: "0"
+            - listitem [ref=f3e328]:
+              - generic [ref=f3e329]:
+                - generic [ref=f3e330]: Tickets sold
+                - generic [ref=f3e331]: "0"

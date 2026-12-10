@@ -1,0 +1,22 @@
+- main [ref=e5]:
+  - generic [ref=e6]:
+    - img "FIRA" [ref=e7]
+    - heading "Sign in to FIRA Admin" [level=1] [ref=e8]
+    - paragraph [ref=e9]: Manage venues, events, people and payouts
+  - generic [ref=e10]:
+    - alert [ref=e34]:
+      - generic [ref=e37]: Failed to fetch
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: Email
+        - textbox "Email" [ref=e19]:
+          - /placeholder: you@letsfira.com
+          - text: master@test.local
+      - generic [ref=e20]:
+        - generic [ref=e21]: Password
+        - generic [ref=e22]:
+          - textbox "Password" [ref=e27]:
+            - /placeholder: Your password
+            - text: password123
+          - button "Show password" [ref=e29] [cursor=pointer]
+      - button "Sign in" [ref=e33]

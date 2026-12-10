@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
@@ -24,6 +25,9 @@ const tabClass = (active) => cn(
  *
  * The menu is position: fixed from the button's rect, because the tab strip
  * scrolls sideways on a phone and an absolutely placed menu would be clipped.
+ * It is also portalled to <body>: iOS Safari keeps a fixed element inside an
+ * overflow scroller on the scroller's layer, so the filters below the strip
+ * (positioned, painted later) covered the menu whatever its z-index.
  */
 function MoreTab({ items, value, onChange, label }) {
     const [open, setOpen] = useState(false);
@@ -86,7 +90,7 @@ function MoreTab({ items, value, onChange, label }) {
                 {chosen && <CountPill count={chosen.count} active />}
                 <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} aria-hidden="true" />
             </button>
-            {open && pos && (
+            {open && pos && createPortal(
                 <div
                     ref={menuRef}
                     role="menu"
@@ -115,7 +119,8 @@ function MoreTab({ items, value, onChange, label }) {
                             </button>
                         );
                     })}
-                </div>
+                </div>,
+                document.body
             )}
         </>
     );

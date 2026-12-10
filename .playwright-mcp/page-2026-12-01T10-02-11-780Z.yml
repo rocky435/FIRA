@@ -1,0 +1,180 @@
+- generic [ref=f3e1]:
+  - generic [ref=f3e34]:
+    - complementary [ref=f3e332]:
+      - link "FIRA Admin home" [ref=f3e334] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e336]: FIRA Admin
+      - navigation "Admin navigation" [ref=f3e337]:
+        - generic [ref=f3e338]:
+          - paragraph [ref=f3e339]: Overview
+          - list [ref=f3e340]:
+            - listitem [ref=f3e341]:
+              - link "Dashboard" [ref=f3e342] [cursor=pointer]:
+                - /url: /
+        - generic [ref=f3e349]:
+          - paragraph [ref=f3e350]: Review
+          - list [ref=f3e351]:
+            - listitem [ref=f3e352]:
+              - link "Venues" [ref=f3e353] [cursor=pointer]:
+                - /url: /venues
+            - listitem [ref=f3e359]:
+              - link "Events" [ref=f3e360] [cursor=pointer]:
+                - /url: /events
+            - listitem [ref=f3e364]:
+              - link "Brands" [ref=f3e365] [cursor=pointer]:
+                - /url: /brands
+            - listitem [ref=f3e369]:
+              - link "ID Checks" [ref=f3e370] [cursor=pointer]:
+                - /url: /id-checks
+        - generic [ref=f3e376]:
+          - paragraph [ref=f3e377]: Money
+          - list [ref=f3e378]:
+            - listitem [ref=f3e379]:
+              - link "Payments" [ref=f3e380] [cursor=pointer]:
+                - /url: /payments
+            - listitem [ref=f3e384]:
+              - link "Venue Bookings" [ref=f3e385] [cursor=pointer]:
+                - /url: /bookings
+            - listitem [ref=f3e389]:
+              - link "Organiser payouts" [ref=f3e390] [cursor=pointer]:
+                - /url: /payouts/organisers
+            - listitem [ref=f3e398]:
+              - link "Venue owner payouts" [ref=f3e399] [cursor=pointer]:
+                - /url: /payouts/venue-owners
+            - listitem [ref=f3e404]:
+              - link "Refunds to be done" [ref=f3e405] [cursor=pointer]:
+                - /url: /refunds
+            - listitem [ref=f3e410]:
+              - link "Discount Codes" [ref=f3e411] [cursor=pointer]:
+                - /url: /discount-codes
+        - generic [ref=f3e416]:
+          - paragraph [ref=f3e417]: People
+          - list [ref=f3e418]:
+            - listitem [ref=f3e419]:
+              - link "Users" [ref=f3e420] [cursor=pointer]:
+                - /url: /users
+            - listitem [ref=f3e427]:
+              - link "Event Organisers" [ref=f3e428] [cursor=pointer]:
+                - /url: /organisers
+            - listitem [ref=f3e433]:
+              - link "Venue Owners" [ref=f3e434] [cursor=pointer]:
+                - /url: /venue-owners
+        - generic [ref=f3e440]:
+          - paragraph [ref=f3e441]: System
+          - list [ref=f3e442]:
+            - listitem [ref=f3e443]:
+              - link "Audit Trail" [ref=f3e444] [cursor=pointer]:
+                - /url: /audit-trail
+            - listitem [ref=f3e449]:
+              - link "Admin access" [ref=f3e450] [cursor=pointer]:
+                - /url: /admin-access
+      - button "Collapse sidebar" [ref=f3e456]:
+        - generic [ref=f3e460]: Collapse
+    - generic [ref=f3e35]:
+      - banner [ref=f3e36]:
+        - paragraph [ref=f3e40]:
+          - generic [ref=f3e42]: System
+          - generic [aria-hidden] [ref=f3e43]: /
+          - generic [ref=f3e44]: Admin access
+        - generic [ref=f3e47]:
+          - combobox "Search people, events, venues and creators" [ref=f3e48]
+          - generic: /
+        - button "Install app" [ref=f3e49]
+        - button "Turn on alerts" [ref=f3e53]
+        - button "O Owner Master" [ref=f3e58]:
+          - generic [ref=f3e59]: O
+          - generic [ref=f3e60]:
+            - generic [ref=f3e61]: Owner
+            - generic [ref=f3e62]: Master
+      - main [ref=f3e65]:
+        - generic [ref=f3e461]:
+          - generic [ref=f3e464]:
+            - heading "Admin access" [level=1] [ref=f3e465]
+            - paragraph [ref=f3e466]:
+              - generic [ref=f3e467]: Everyone who can sign in to this admin app. Only the master account sees this page.
+              - generic [aria-hidden] [ref=f3e468]: ·
+              - generic [ref=f3e469]: 4 total
+          - generic [ref=f3e472]:
+            - generic [ref=f3e473]:
+              - term [ref=f3e474]: Super admin
+              - definition [ref=f3e475]: Everything, including overriding settlement limits.
+            - generic [ref=f3e476]:
+              - term [ref=f3e477]: Admin
+              - definition [ref=f3e478]: Everything except settlement overrides.
+            - generic [ref=f3e479]:
+              - term [ref=f3e480]: Moderator
+              - definition [ref=f3e481]: Reviews venues, events and brands. No money, users, ID checks, audit trail or deleting.
+          - status [ref=f3e482]:
+            - generic [ref=f3e485]: 1 active admin has no level set, so they get full Super admin access by default. Choose a level for each to limit what they can do.
+          - table "Admin accounts" [ref=f3e489]:
+            - rowgroup [ref=f3e490]:
+              - row [ref=f3e491]:
+                - columnheader "Account" [ref=f3e492]
+                - columnheader "Level" [ref=f3e493]
+                - columnheader "Last sign-in" [ref=f3e494]
+                - columnheader "Status" [ref=f3e495]
+                - columnheader "Actions" [ref=f3e496]
+            - rowgroup [ref=f3e497]:
+              - row [ref=f3e498]:
+                - cell [ref=f3e499]:
+                  - paragraph [ref=f3e500]: Owner
+                  - paragraph [ref=f3e501]: master@test.local
+                - cell "Master" [ref=f3e502]
+                - cell "1 Dec 2026, 3:31 pm" [ref=f3e507]
+                - cell "Active" [ref=f3e508]
+                - cell [ref=f3e510]
+              - row [ref=f3e511]:
+                - cell [ref=f3e512]:
+                  - paragraph [ref=f3e513]: Dev One
+                  - paragraph [ref=f3e514]: dev1@test.local
+                - cell [ref=f3e515]:
+                  - combobox "Level for Dev One" [ref=f3e519] [cursor=pointer]:
+                    - option "Not set (full)" [selected]
+                    - option "Super admin"
+                    - option "Admin"
+                    - option "Moderator"
+                - cell "Not since this page was added" [ref=f3e520]
+                - cell "Active" [ref=f3e521]
+                - cell [ref=f3e523]:
+                  - generic [ref=f3e524]:
+                    - button "Reset password for Dev One" [ref=f3e525]
+                    - button "Deactivate Dev One" [ref=f3e529]
+              - row [ref=f3e533]:
+                - cell [ref=f3e534]:
+                  - paragraph [ref=f3e535]: Dev Two
+                  - paragraph [ref=f3e536]: dev2@test.local
+                - cell [ref=f3e537]:
+                  - combobox "Level for Dev Two" [ref=f3e541] [cursor=pointer]:
+                    - option "Super admin" [selected]
+                    - option "Admin"
+                    - option "Moderator"
+                - cell "Not since this page was added" [ref=f3e542]
+                - cell "Active" [ref=f3e543]
+                - cell [ref=f3e545]:
+                  - generic [ref=f3e546]:
+                    - button "Reset password for Dev Two" [ref=f3e547]
+                    - button "Deactivate Dev Two" [ref=f3e551]
+              - row [ref=f3e555]:
+                - cell [ref=f3e556]:
+                  - paragraph [ref=f3e557]: Mod
+                  - paragraph [ref=f3e558]: mod@test.local
+                - cell [ref=f3e559]:
+                  - combobox "Level for Mod" [ref=f3e563] [cursor=pointer]:
+                    - option "Super admin"
+                    - option "Admin"
+                    - option "Moderator" [selected]
+                - cell "Not since this page was added" [ref=f3e564]
+                - cell "Active" [ref=f3e565]
+                - cell [ref=f3e567]:
+                  - generic [ref=f3e568]:
+                    - button "Reset password for Mod" [ref=f3e569]
+                    - button "Deactivate Mod" [ref=f3e573]
+  - dialog "Make Dev One a Moderator?" [ref=f3e579]:
+    - generic [ref=f3e580]:
+      - generic [ref=f3e581]:
+        - heading "Make Dev One a Moderator?" [level=2] [ref=f3e582]
+        - paragraph [ref=f3e583]: Reviews venues, events and brands. No money, users, ID checks, audit trail or deleting.
+      - button "Close" [active] [ref=f3e584]
+    - generic [ref=f3e588]:
+      - button "Cancel" [ref=f3e589]
+      - button "Change level" [ref=f3e590]

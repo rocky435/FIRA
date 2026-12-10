@@ -2,12 +2,12 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
     LayoutDashboard, Building2, CalendarDays, Ticket, Star, IdCard, Wallet, Undo2, Tag, Megaphone, HandCoins, CreditCard,
-    Users, UsersRound, ClipboardList, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X, ChevronDown,
+    Users, UsersRound, ClipboardList, KeyRound, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X, ChevronDown,
 } from 'lucide-react';
 import logo from '../assets/logo.png';
 import ErrorBoundary from './ErrorBoundary';
 import adminApi from '../api/adminApi';
-import { getAdminRoleFromToken, storeAdminRole, ROLE_EVENT } from '../lib/adminRole';
+import { getAdminRoleFromToken, storeAdminRole, ROLE_EVENT, getIsMaster, storeIsMaster, MASTER_EVENT } from '../lib/adminRole';
 import InstallApp from './InstallApp';
 import AlertsControl from './AlertsControl';
 import GlobalSearch from './GlobalSearch';
@@ -74,9 +74,16 @@ const navGroups = [
  */
 const MODERATOR_HIDDEN = new Set(['/users', '/audit-trail', '/refunds', '/id-checks', '/payments', '/payouts/organisers', '/payouts/venue-owners', '/organisers']);
 
-function getVisibleNavGroups(adminRole) {
-    if (adminRole !== 'moderator') return navGroups;
-    return navGroups
+// The master account alone sees who has admin access and at what level.
+const MASTER_ITEM = { href: '/admin-access', icon: KeyRound, label: 'Admin access' };
+
+function getVisibleNavGroups(adminRole, isMaster) {
+    let groups = navGroups;
+    if (isMaster) {
+        groups = groups.map((group) => (group.label === 'System' ? { ...group, items: [...group.items, MASTER_ITEM] } : group));
+    }
+    if (adminRole !== 'moderator') return groups;
+    return groups
         .map((group) => ({ ...group, items: group.items.filter((item) => !MODERATOR_HIDDEN.has(item.href)) }))
         .filter((group) => group.items.length > 0);
 }
@@ -213,21 +220,30 @@ export default function AdminDashboardLayout({ children, onLogout }) {
     const [user] = useState(readStoredUser);
 
     const [adminRole, setAdminRole] = useState(getAdminRoleFromToken);
+    const [isMaster, setIsMaster] = useState(getIsMaster);
     // The level comes from the server (the token does not carry it): refreshed
     // when the app opens, and the menu follows if it changed.
     useEffect(() => {
         const onRole = (e) => setAdminRole(e.detail);
+        const onMaster = (e) => setIsMaster(e.detail);
         window.addEventListener(ROLE_EVENT, onRole);
-        adminApi.getMe().then((me) => storeAdminRole(me?.adminRole ?? null)).catch(() => {});
-        return () => window.removeEventListener(ROLE_EVENT, onRole);
+        window.addEventListener(MASTER_EVENT, onMaster);
+        adminApi.getMe().then((me) => {
+            storeAdminRole(me?.adminRole ?? null);
+            storeIsMaster(Boolean(me?.isMasterAdmin));
+        }).catch(() => {});
+        return () => {
+            window.removeEventListener(ROLE_EVENT, onRole);
+            window.removeEventListener(MASTER_EVENT, onMaster);
+        };
     }, []);
-    const visibleGroups = useMemo(() => getVisibleNavGroups(adminRole), [adminRole]);
+    const visibleGroups = useMemo(() => getVisibleNavGroups(adminRole, isMaster), [adminRole, isMaster]);
     // The pages the top bar's search can jump to: the menu this admin sees.
     const searchPages = useMemo(
         () => visibleGroups.flatMap((g) => g.items.map((i) => ({ href: i.href, label: i.label, group: g.label }))),
         [visibleGroups]
     );
-    const roleLabel = adminRole ? humanize(adminRole) : 'Admin';
+    const roleLabel = isMaster ? 'Master' : adminRole ? humanize(adminRole) : 'Admin';
 
     useEffect(() => {
         localStorage.setItem(COLLAPSED_KEY, String(collapsed));

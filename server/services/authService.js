@@ -357,6 +357,9 @@ const authService = {
         // Generate token
         const token = issueToken(user);
 
+        // For the master's admin access page. A failed write must not fail the login.
+        User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } }).catch(() => {});
+
         return {
             user: {
                 _id: user._id,
