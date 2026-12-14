@@ -75,19 +75,21 @@ async function main() {
         api_secret: process.env.CLOUDINARY_API_SECRET,
     });
     const owners = db.collection('users').find({ govIdDocument: { $regex: '/image/upload/' } });
+    const { publicIdFromUrl } = require('../services/uploadService');
     for await (const user of owners) {
-        const match = user.govIdDocument.match(/\/image\/upload\/(?:v\d+\/)?(fira\/[^?#]+?)\.[a-z0-9]+(?:[?#].*)?$/i);
-        if (!match) continue;
+        // Shared parser: links may carry delivery settings (scripts/optimizeImageLinks.js).
+        const publicId = publicIdFromUrl(user.govIdDocument);
+        if (!publicId) continue;
         counts.documents++;
         if (DRY_RUN) continue;
         try {
-            const moved = await cloudinary.uploader.rename(match[1], match[1], {
+            const moved = await cloudinary.uploader.rename(publicId, publicId, {
                 type: 'upload', to_type: 'authenticated', overwrite: true, resource_type: 'image',
             });
             await db.collection('users').updateOne({ _id: user._id }, { $set: { govIdDocument: moved.secure_url } });
         } catch (err) {
             counts.documentErrors++;
-            console.error(`Could not make ${match[1]} private:`, err.message || err);
+            console.error(`Could not make ${publicId} private:`, err.message || err);
         }
     }
 
