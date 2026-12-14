@@ -20,7 +20,8 @@ const User = require('../models/User');
 const Venue = require('../models/Venue');
 const Payout = require('../models/Payout');
 const { isSealed } = require('../utils/fieldEncryption');
-const { publicIdFromUrl, privateDocumentLink } = require('../services/uploadService');
+const { publicIdFromUrl, privateDocumentLink, optimizedUrl } = require('../services/uploadService');
+const { rewrite } = require('../scripts/optimizeImageLinks');
 
 const raw = (collection: string, _id: any) => mongoose.connection.db!.collection(collection).findOne({ _id });
 
@@ -103,6 +104,37 @@ describe('uploaded images', () => {
     it('finds the real storage id of an image from its URL', () => {
         expect(publicIdFromUrl('https://res.cloudinary.com/x/image/upload/v1700/fira/venues/abc_1.jpg')).toBe('fira/venues/abc_1');
         expect(publicIdFromUrl('https://example.com/a.jpg')).toBeNull();
+        expect(publicIdFromUrl(optimizedUrl('https://res.cloudinary.com/x/image/upload/v1700/fira/venues/abc_1.jpg'))).toBe('fira/venues/abc_1');
+    });
+
+    it('serves our public images resized, once, and leaves ID documents and other sites alone', () => {
+        const url = 'https://res.cloudinary.com/x/image/upload/v1700/fira/venues/abc.jpg';
+        const small = 'https://res.cloudinary.com/x/image/upload/f_auto,q_auto,c_limit,w_1600/v1700/fira/venues/abc.jpg';
+        expect(optimizedUrl(url)).toBe(small);
+        expect(optimizedUrl(small)).toBe(small);
+        expect(optimizedUrl('https://res.cloudinary.com/x/image/upload/fira/events/e.png')).toContain('/upload/f_auto,q_auto,c_limit,w_1600/fira/events/');
+        for (const same of [
+            'https://res.cloudinary.com/x/image/upload/v1/fira/gov-ids/doc.jpg',
+            'https://res.cloudinary.com/x/image/authenticated/s--a--/v1/fira/gov-ids/doc.jpg',
+            'https://res.cloudinary.com/x/image/upload/v1/seed/brand.jpg',
+            'https://images.unsplash.com/photo-1',
+        ]) expect(optimizedUrl(same)).toBe(same);
+    });
+
+    it('rewrites image links nested anywhere in a saved document', () => {
+        const id = new mongoose.Types.ObjectId();
+        const when = new Date();
+        const hits = { n: 0 };
+        const out = rewrite({
+            owner: id, createdAt: when, name: 'Venue',
+            images: ['https://res.cloudinary.com/x/image/upload/v1/fira/venues/a.jpg'],
+            brand: { logo: 'https://res.cloudinary.com/x/image/upload/v1/fira/brands/b.jpg' },
+        }, hits);
+        expect(hits.n).toBe(2);
+        expect(out.images[0]).toContain('/f_auto,q_auto,c_limit,w_1600/');
+        expect(out.brand.logo).toContain('/f_auto,q_auto,c_limit,w_1600/');
+        expect(out.owner).toBe(id);
+        expect(out.createdAt).toBe(when);
     });
 
     it('gives a private ID document out only as an expiring link', () => {

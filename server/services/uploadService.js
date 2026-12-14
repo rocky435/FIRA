@@ -31,6 +31,18 @@ const upload = multer({
 // to be ordinary public images - anyone with the link could see them.
 const PRIVATE_FOLDERS = new Set(['gov-ids']);
 
+// Delivery settings in every public image link: WebP/AVIF, auto quality, at most
+// 1600px wide. Raw originals (~1 MB a view) used up the Cloudinary free plan.
+const DELIVERY = 'f_auto,q_auto,c_limit,w_1600';
+
+/**
+ * One of our public image links with DELIVERY added. Other sites' links, links
+ * that already carry settings, and ID documents come back unchanged.
+ */
+const optimizedUrl = (url) => (typeof url === 'string'
+    ? url.replace(/(res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=(?:v\d+\/)?fira\/(?!gov-ids\/))/g, `$1${DELIVERY}/`)
+    : url);
+
 // Upload buffer to Cloudinary
 const uploadToCloudinary = (buffer, folder = 'events') => {
     return new Promise((resolve, reject) => {
@@ -58,7 +70,7 @@ const uploadToCloudinary = (buffer, folder = 'events') => {
 const uploadSingle = async (file, folder = 'events') => {
     const result = await uploadToCloudinary(file.buffer, folder);
     return {
-        url: result.secure_url,
+        url: optimizedUrl(result.secure_url),
         publicId: result.public_id,
     };
 };
@@ -69,7 +81,7 @@ const uploadMultiple = async (files, folder = 'events') => {
     const results = await Promise.all(uploadPromises);
 
     return results.map(result => ({
-        url: result.secure_url,
+        url: optimizedUrl(result.secure_url),
         publicId: result.public_id,
     }));
 };
@@ -87,11 +99,11 @@ const deleteImage = async (publicId) => {
 
 /**
  * The Cloudinary public id inside one of our image URLs:
- * ".../image/upload/v123/fira/venues/abc.jpg" -> "fira/venues/abc". Null for any
- * other URL (an outside link, a seed image), which is never ours to delete.
+ * ".../image/upload/f_auto,.../v123/fira/venues/abc.jpg" -> "fira/venues/abc". Null
+ * for any other URL (an outside link, a seed image), which is never ours to delete.
  */
 const publicIdFromUrl = (url) => {
-    const match = typeof url === 'string' && url.match(/\/image\/upload\/(?:v\d+\/)?(fira\/[^?#]+?)\.[a-z0-9]+(?:[?#].*)?$/i);
+    const match = typeof url === 'string' && url.match(/\/image\/upload\/(?:[a-z]{1,2}_[^/]+\/)*(?:v\d+\/)?(fira\/[^?#]+?)\.[a-z0-9]+(?:[?#].*)?$/i);
     return match ? match[1] : null;
 };
 
@@ -134,6 +146,7 @@ module.exports = {
     uploadMultiple,
     deleteImage,
     publicIdFromUrl,
+    optimizedUrl,
     deleteRemovedImages,
     privateDocumentLink,
 };
