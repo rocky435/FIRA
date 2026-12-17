@@ -10,7 +10,9 @@ describe('app-link verification files', () => {
     const body = await res.json();
     expect(body[0].relation).toEqual(['delegate_permission/common.handle_all_urls']);
     expect(body[0].target.package_name).toBe('com.app.firaapp');
-    expect(body[0].target.sha256_cert_fingerprints[0]).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+    const fingerprints: string[] = body[0].target.sha256_cert_fingerprints;
+    expect(fingerprints).toHaveLength(4);
+    for (const fp of fingerprints) expect(fp).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   });
 
   it('serves apple-app-site-association as JSON for the iOS app', async () => {

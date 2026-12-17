@@ -14,12 +14,18 @@
 export const ANDROID_PACKAGE = 'com.app.firaapp';
 
 /**
- * SHA-256 of the certificate that signs the installed app. With Play App
- * Signing this is the "App signing key" from Play Console > Setup > App
- * integrity, not the upload key. Add a second entry to keep a debug or
- * sideloaded build verifying too.
+ * SHA-256 of every certificate that may sign an installed build. Play-installed
+ * apps are signed with the Play App Signing key (Play Console > Setup > App
+ * integrity), not the upload key. List from the app team's handover, Dec 2026.
  */
 export const ANDROID_SHA256_FINGERPRINTS = [
+  // Play App Signing (classic)
+  '1F:16:E1:7B:2C:AA:04:A7:5B:6F:20:E3:4A:FD:C2:42:82:D4:C9:C4:85:B1:0D:20:FD:43:A4:C7:20:CD:24:65',
+  // Play App Signing (post-quantum)
+  '3D:8F:A6:28:DF:C3:A3:8B:6D:B3:B9:CF:51:71:DD:1E:1B:E8:FB:DE:CA:F6:57:CD:53:F2:66:71:F3:23:8C:77',
+  // Upload / release keystore (sideloaded release builds)
+  'EB:F3:85:16:5B:BE:EB:5C:C8:04:1D:84:BE:6E:4D:37:60:31:F8:A5:F2:8C:68:6D:63:EA:68:05:E1:81:2D:DC',
+  // Debug keystore
   '8E:8A:77:64:65:70:AD:7D:BB:53:88:F1:6A:5D:2C:D7:8E:A2:6D:E5:BA:95:16:5A:AF:58:09:FB:5C:57:92:B3',
 ];
 
